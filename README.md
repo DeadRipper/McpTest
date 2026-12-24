@@ -1,5 +1,7 @@
 # McpTest — MCP server in C#
 
+[![CI](https://github.com/DeadRipper/McpTest/actions/workflows/ci.yml/badge.svg)](https://github.com/DeadRipper/McpTest/actions/workflows/ci.yml)
+
 A small [Model Context Protocol](https://modelcontextprotocol.io/) server built with the official
 [MCP C# SDK](https://csharp.sdk.modelcontextprotocol.io/). It is my C# version of the document-server
 exercise from the Anthropic Academy course "Introduction to Model Context Protocol".
@@ -41,3 +43,6 @@ npx @modelcontextprotocol/inspector dotnet run --project .
 
 ## Stack
 .NET 11, ModelContextProtocol SDK, Microsoft.Extensions.Hosting (DI, logging)
+
+## License
+MIT — see [LICENSE](LICENSE).
