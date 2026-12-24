@@ -19,7 +19,7 @@ public class DocumentReaderTools(ILogger<DocumentReaderTools> logger)
     });
 
     [McpServerTool]
-    [Description("Lists every document in the in-memory store. Returns a dictionary where the key is the document name (for example plan.md) and the value is its current text. Takes no arguments. Use it to discover which document names exist before calling ReadDocument or EditDocument.")]
+    [Description("Lists every document in the in-memory store. Returns a dictionary where the key is the document name (for example plan.md) and the value is its current text. Takes no arguments. Use it to discover which document names exist before calling read_document or edit_document.")]
     public Dictionary<string, string> GetAllDocuments()
     {
         return DocumentContents.ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
@@ -27,7 +27,7 @@ public class DocumentReaderTools(ILogger<DocumentReaderTools> logger)
 
     [McpServerTool]
     [Description("Returns the current text of one document from the in-memory store. If no document has that name, returns the message 'Document not found: <name>' instead of failing.")]
-    public string ReadDocument([Description("Exact name of the document as listed by GetAllDocuments, for example 'plan.md'. This is a key in the store, not a file path on disk.")] string path)
+    public string ReadDocument([Description("Exact name of the document as listed by get_all_documents, for example 'plan.md'. This is a key in the store, not a file path on disk.")] string path)
     {
         logger.LogInformation("Reading document at path: {Path}", path);
         return DocumentContents.GetValueOrDefault(path, $"Document not found: {path}");

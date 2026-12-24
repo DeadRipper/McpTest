@@ -16,11 +16,28 @@ exercise from the Anthropic Academy course "Introduction to Model Context Protoc
 Transport: **stdio** (logs go to stderr, stdout is reserved for protocol messages).
 
 ## Run
+```bash
 dotnet run --project .
-Inspect the tools: npx @modelcontextprotocol/inspector dotnet run --project .
+```
+
+Inspect the tools:
+
+```bash
+npx @modelcontextprotocol/inspector dotnet run --project .
+```
 
 ## Use from VS Code / Visual Studio
-{ "servers": { "McpTest": { "type": "stdio", "command": "dotnet", "args": ["run", "--project", "<path>"] } } }
+```json
+{
+  "servers": {
+    "McpTest": {
+      "type": "stdio",
+      "command": "dotnet",
+      "args": ["run", "--project", "<path>"]
+    }
+  }
+}
+```
 
 ## Stack
 .NET 11, ModelContextProtocol SDK, Microsoft.Extensions.Hosting (DI, logging)
