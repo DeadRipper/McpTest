@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.ComponentModel;
 using Microsoft.Extensions.Logging;
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
 namespace McpTest.Tools;
@@ -25,11 +26,13 @@ public class DocumentReaderTools(ILogger<DocumentReaderTools> logger)
     }
 
     [McpServerTool]
-    [Description("Returns the current text of one document from the in-memory store. If no document has that name, returns the message 'Document not found: <name>' instead of failing.")]
+    [Description("Returns the current text of one document from the in-memory store. Fails with an error if no document has that name; call get_all_documents to see the valid names.")]
     public string ReadDocument([Description("Exact name of the document as listed by get_all_documents, for example 'plan.md'. This is a key in the store, not a file path on disk.")] string path)
     {
         logger.LogInformation("Reading document at path: {Path}", path);
-        return DocumentContents.GetValueOrDefault(path, $"Document not found: {path}");
+        return DocumentContents.TryGetValue(path, out var content)
+            ? content
+            : throw new McpException($"Document not found: {path}");
     }
 
     [McpServerTool]
